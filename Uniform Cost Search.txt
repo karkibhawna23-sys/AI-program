@@ -1,0 +1,36 @@
+#include <iostream>
+#include <queue>
+#include <vector>
+using namespace std;
+
+typedef pair<int,int> p;
+
+void UCS(int start, vector<p> adj[])
+{
+    priority_queue<p, vector<p>, greater<p>> pq;
+    pq.push({0,start});
+
+    while(!pq.empty())
+    {
+        int cost = pq.top().first;
+        int node = pq.top().second;
+        pq.pop();
+
+        cout<<"Node: "<<node<<" Cost: "<<cost<<endl;
+
+        for(auto x : adj[node])
+        {
+            pq.push({cost + x.second, x.first});
+        }
+    }
+}
+
+int main()
+{
+    vector<p> adj[100];
+
+    adj[0].push_back({1,2});
+    adj[0].push_back({2,4});
+
+    UCS(0,adj);
+}

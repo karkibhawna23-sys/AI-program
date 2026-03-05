@@ -1,0 +1,29 @@
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct Node{
+    int v;
+    int h;
+};
+
+struct cmp{
+    bool operator()(Node a, Node b){
+        return a.h > b.h;
+    }
+};
+
+int main()
+{
+    priority_queue<Node, vector<Node>, cmp> pq;
+
+    pq.push({1,5});
+    pq.push({2,2});
+    pq.push({3,8});
+
+    while(!pq.empty())
+    {
+        cout<<pq.top().v<<" ";
+        pq.pop();
+    }
+}

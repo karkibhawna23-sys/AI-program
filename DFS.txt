@@ -1,0 +1,28 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool visited[100];
+
+void DFS(int node, vector<int> adj[])
+{
+    visited[node] = true;
+    cout << node << " ";
+
+    for(int i=0;i<adj[node].size();i++)
+    {
+        int next = adj[node][i];
+        if(!visited[next])
+            DFS(next, adj);
+    }
+}
+
+int main()
+{
+    vector<int> adj[100];
+
+    adj[0]={1,2};
+    adj[1]={3,4};
+
+    DFS(0,adj);
+}
